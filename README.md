@@ -7,7 +7,7 @@
 
 ## Project overview
 
-This project documents a hands-on troubleshooting session in which a Kali Linux virtual machine initially could not reach the internet. The work progressed from diagnosing the virtual network path to restoring connectivity, investigating antivirus alerts during package downloads, correcting the APT repository URL to HTTPS, safely reviewing a Kali Rolling package transition, and verifying the system after a full upgrade.
+This project documents a hands-on troubleshooting session in which a Kali Linux virtual machine initially could not reach the internet. The work progressed from diagnosing the virtual network path to restoring connectivity, investigating antivirus alerts during package downloads, correcting the APT repository URL to HTTPS, safely reviewing a Kali Rolling package transition, and verifying the system after a full upgrade. Just a. bunch of errors occurred I believe on my end and my computers end that threw me for a loop and led me on a rabbit hole of discovery.
 
 This is a **system administration and troubleshooting project**, not a penetration test. No third-party systems were scanned or attacked.
 
@@ -39,8 +39,9 @@ This is a **system administration and troubleshooting project**, not a penetrati
   - Git `2.53.0`
   - Nmap `7.991`
 
-> **Evidence boundary:** The `10.0.2.15` guest address and `10.0.2.2` gateway are characteristic of VirtualBox's default NAT network. The screenshots document the guest-side network state. They do not independently prove every VirtualBox GUI adapter option.
-
+> **Evidence boundary:** The `10.0.2.15` guest address and `10.0.2.2` gateway are characteristic of VirtualBox's default NAT network. The screenshots document the guest-side network state.
+>
+> 
 ## Problem statement
 
 At the start of the session:
@@ -180,7 +181,7 @@ The displayed process was `VirtualBoxVM.exe`, and the detected paths were inside
 
 Evidence: [Avast alerts](assets/screenshots/09-avast-webguard-alerts.webp) · [Detection details](assets/screenshots/10-avast-detection-details.webp) · [Initial APT fetch failures](assets/screenshots/11-initial-apt-download-failures.webp)
 
-### 6. Correct the APT repository URL to HTTPS
+### 6. Corrected the APT repository URL to HTTPS
 
 The legacy `/etc/apt/sources.list` file did not exist. The active deb822 source file was:
 
@@ -233,7 +234,7 @@ APT successfully reached the Kali Rolling InRelease metadata over HTTPS.
 
 Evidence: [HTTPS repository update](assets/screenshots/12-https-repository-and-apt-update.webp)
 
-### 7. Verify downloads before installing upgrades
+### 7. Verifying downloads before installing upgrades
 
 A download-only upgrade test was used:
 
@@ -313,7 +314,7 @@ The simulation showed the OpenVAS/GVM components being upgraded alongside the ne
 
 Evidence: [Upgrade simulation](assets/screenshots/15-full-upgrade-simulation-and-removals.webp) · [GVM library transition](assets/screenshots/16-gvm-library-transition-simulation.webp)
 
-### 10. Complete the upgrade and verify the system
+### 10. Completed the upgrade and verified the system
 
 The full upgrade was then executed:
 
